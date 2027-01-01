@@ -105,7 +105,7 @@ export class StreamController extends EventEmitter {
 
     private get delimiter (): number {
         return this.reader.unreadBuffer.indexOf(
-            this.options.separator || '\r\n', 0, this.options.encoding);
+            this.options.separator || '\r\n', 0, this.options.encoding ?? 'utf8');
     }
 
     public on(event: 'data', listener: (data: Buffer) => void): this;
